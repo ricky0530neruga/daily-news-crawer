@@ -1,0 +1,33 @@
+# 每日產業新聞摘要設定檔
+# 想換產業或關鍵字，只要改這個檔案，不用動 main.py
+
+settings:
+  window_hours: 14            # 只取最近幾小時內的新聞（比排程間隔 12 小時多一點，避免漏掉）
+  max_items_per_topic: 25     # 每個主題最多送進模型分析幾則
+  model: gemini-3.5-flash-lite        # Gemini 免費層模型（Google 改名時到 AI Studio 查最新名稱）
+  fallback_model: gemini-3.5-flash    # 主模型失敗時改用
+  sender_name: 每日產業快報
+
+topics:
+  - name: 半導體
+    focus: 晶圓代工、AI 晶片與供應鏈、設備與材料、出口管制、主要廠商財報與資本支出
+    queries:
+      - {q: "半導體 OR 晶圓代工 OR 台積電 OR 先進封裝", lang: zh}
+      - {q: "TSMC OR Nvidia OR ASML OR Samsung foundry OR semiconductor", lang: en}
+      - {q: "chip export controls OR AI chip demand OR HBM", lang: en}
+
+  - name: 金融市場
+    focus: 央行政策與利率、股匯債市、大型機構動向、總體經濟數據、對台股與美股的可能影響
+    queries:
+      - {q: "台股 OR 美股 OR 聯準會 OR 央行 利率", lang: zh}
+      - {q: "Federal Reserve OR Treasury yields OR stock market OR inflation data", lang: en}
+      - {q: "美元 OR 新台幣 OR 日圓 匯率", lang: zh}
+
+  - name: 國際重大事件
+    focus: 地緣政治、戰爭與外交、重大政策與選舉、天災與重大事故，以及對經濟與市場的外溢影響
+    feeds:
+      # Google News 國際版頭條（繁中）
+      - "https://news.google.com/rss/headlines/section/topic/WORLD?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    queries:
+      - {q: "國際 重大 事件 OR 制裁 OR 停火 OR 峰會", lang: zh}
+      - {q: "geopolitics OR sanctions OR summit OR ceasefire OR tariffs", lang: en}
